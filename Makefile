@@ -1,12 +1,5 @@
 .DEFAULT_GOAL:=help
 
-# Detect host architecture
-UNAME_M := $(shell uname -m)
-ARCH ?= aarch64
-ifeq ($(UNAME_M),x86_64)
-	ARCH := x86_64
-endif
-
 # Port for the AWS Emulator Docker container
 PORT ?= 9297
 
@@ -19,7 +12,7 @@ help: ## Show this help
 		}' $(MAKEFILE_LIST)
 
 build: ## Build the AWS Emulator Docker image
-	docker build --build-arg ARCH=$(ARCH) -t aws-emulator .
+	docker build -t aws-emulator .
 
 run: ## Run the AWS Emulator Docker container
 	@mkdir -p "$(HOME)/.aws/emulator"
