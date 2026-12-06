@@ -22,7 +22,8 @@ build: ## Build the AWS Emulator Docker image
 	docker build --build-arg ARCH=$(ARCH) -t aws-emulator .
 
 run: ## Run the AWS Emulator Docker container
-	@docker run --rm -d --name aws-emulator --memory=2g --memory-swap=2g -p 127.0.0.1:$(PORT):$(PORT) \
+	@mkdir -p "$(HOME)/.aws/emulator"
+	@docker run --rm -d --name aws-emulator --user "$$(id -u):$$(id -g)" --memory=2g --memory-swap=2g -p 127.0.0.1:$(PORT):$(PORT) \
 	  -e HOME="$(HOME)" -v "$(HOME)/.aws/emulator:$(HOME)/.aws/emulator" \
 	  aws-emulator -p $(PORT)
 
